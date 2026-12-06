@@ -10,6 +10,8 @@ Decisions behind this contract: `docs/decisions/0001-foundational-architecture.m
 
 Kessai serializer: JCS (RFC 8785) with NFC normalization, bound using the SCITT Canonical Payload Binding `jcs` construction. The short form is JCS (RFC 8785) + NFC.
 
+- **Which CPB revision.** The CPB reference is the individual Internet-Draft `draft-mih-sokolov-scitt-payload-binding-06`, in which `jcs` is active (plain RFC 8785 JCS, SHA-256, lowercase hex) and the separate `jcs-n` construction is withdrawn. Credence uses `jcs`, never `jcs-n`, and removes no null or empty members.
+- **Equal to CPB `jcs` for every Credence object.** Credence admits only NFC text (non-NFC text is refused, not normalized), integers within ±(2**53 − 1), and no top-level `address` member. NFC folding therefore changes no admitted object, and for every Credence canonical object the digest equals the CPB `jcs` digest of the same object.
 - **NFC is extra to RFC 8785.** It is applied to every string value and member name before JCS serialization, so a plain JCS implementation can produce different bytes for non-normalized input.
 - **One implementation.** The only canonicalization is the pinned custody `impl/canon.py` (custody `5dc15ff6fb097dc5f4a47e72969fae4a296620a5`, sha256 `48d6ad1c92a292b1979ef05bc3010007ba0120e5da0d3be5f3f4f9b77902eb8d`). `credence.core.kessai` loads it, refusing a hash or `rfc8785` version mismatch, and calls `canon._admit`, then `canon._fold_nfc`, then `canon._identifier`.
 - **Canonical bytes** are `rfc8785.dumps` of the folded value. They are released only if their SHA-256 equals `canon._identifier`.
