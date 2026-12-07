@@ -5,6 +5,11 @@ Binding `jcs` construction. Short form: JCS (RFC 8785) + NFC. NFC is not part of
 applied to every string value and member name before JCS serialization, so a plain JCS
 implementation can produce different bytes for non-normalized input.
 
+CPB reference: draft-mih-sokolov-scitt-payload-binding-06, in which `jcs` is active and `jcs-n` is
+withdrawn. Credence uses `jcs`, never `jcs-n`. Credence objects admit only NFC text and integers,
+so for every Credence canonical object the digest equals the CPB `jcs` digest (see
+contracts/CORE-OBJECTS.md and decision 0010).
+
 Authoritative implementation: `third_party/custody/impl/canon.py`, custody commit
 5dc15ff6fb097dc5f4a47e72969fae4a296620a5, sha256 48d6ad1c92a292b1979ef05bc3010007ba0120e5da0d3be5f3f4f9b77902eb8d
 (itself vendored unmodified from canonical-dataset-lineage, see custody's impl/CANON_PROVENANCE).
